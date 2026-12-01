@@ -1,0 +1,1 @@
+-- Sem dados de seed: cada usuário começa com um vault vazio.

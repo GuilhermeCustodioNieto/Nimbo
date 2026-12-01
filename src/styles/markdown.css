@@ -1,0 +1,278 @@
+/* Tipografia do modo leitura (Markdown renderizado). Usa apenas tokens de tema. */
+
+.nimbo-prose {
+  --prose-size: 16px;
+  font-size: var(--prose-size);
+  line-height: 1.7;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.nimbo-prose > :first-child {
+  margin-top: 0;
+}
+
+.nimbo-prose :where(p, ul, ol, blockquote, pre, table, figure, .callout, hr) {
+  margin-block: 0.85em;
+}
+
+.nimbo-prose :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--md-heading);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+  scroll-margin-top: 1rem;
+}
+.nimbo-prose h1 {
+  font-size: 1.85em;
+  letter-spacing: -0.025em;
+}
+.nimbo-prose h2 {
+  font-size: 1.45em;
+}
+.nimbo-prose h3 {
+  font-size: 1.2em;
+}
+.nimbo-prose h4 {
+  font-size: 1.05em;
+}
+.nimbo-prose :where(h5, h6) {
+  font-size: 1em;
+  color: var(--muted);
+}
+
+.nimbo-prose a {
+  color: var(--md-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--md-link) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms;
+}
+.nimbo-prose a:hover {
+  text-decoration-color: var(--md-link);
+}
+.nimbo-prose a.internal-link.is-unresolved {
+  opacity: 0.65;
+  text-decoration-style: dashed;
+}
+
+.nimbo-prose strong {
+  font-weight: 650;
+  color: var(--md-heading);
+}
+.nimbo-prose mark {
+  background: var(--md-mark-bg);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+.nimbo-prose del {
+  color: var(--muted);
+}
+
+.nimbo-prose :where(ul, ol) {
+  padding-left: 1.6em;
+}
+.nimbo-prose ul {
+  list-style: disc;
+}
+.nimbo-prose ol {
+  list-style: decimal;
+}
+.nimbo-prose li {
+  margin-block: 0.25em;
+}
+.nimbo-prose li::marker {
+  color: var(--subtle);
+}
+.nimbo-prose li.task-list-item {
+  list-style: none;
+  margin-left: -1.4em;
+}
+.nimbo-prose li.task-list-item input[type="checkbox"] {
+  accent-color: var(--primary);
+  margin-right: 0.5em;
+  translate: 0 1px;
+}
+
+.nimbo-prose blockquote {
+  border-left: 3px solid var(--md-quote-border);
+  padding: 0.1em 0 0.1em 1em;
+  color: var(--muted);
+}
+
+.nimbo-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  margin-block: 2em;
+}
+
+.nimbo-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--md-code-bg);
+  color: var(--md-code-fg);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-sm);
+}
+
+.nimbo-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  line-height: 1.6;
+  background: var(--md-code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.9em 1.1em;
+  overflow-x: auto;
+}
+
+.nimbo-prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.93em;
+}
+.nimbo-prose :where(th, td) {
+  border: 1px solid var(--border-strong);
+  padding: 0.45em 0.8em;
+  text-align: left;
+}
+.nimbo-prose th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.nimbo-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.nimbo-prose .tag {
+  display: inline-block;
+  background: var(--md-tag-bg);
+  color: var(--md-tag-fg);
+  border-radius: 999px;
+  padding: 0 0.55em;
+  font-size: 0.875em;
+  text-decoration: none;
+}
+
+.nimbo-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25em;
+}
+
+.nimbo-prose .mermaid-block {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.nimbo-prose .mermaid-block svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.nimbo-prose .embed-missing,
+.nimbo-prose .render-error {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.5em 0.8em;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+/* Callouts estilo Obsidian: > [!note] Título */
+.nimbo-prose .callout {
+  --callout: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--callout) 30%, transparent);
+  border-left-width: 3px;
+  border-left-color: var(--callout);
+  background: color-mix(in srgb, var(--callout) 8%, transparent);
+  border-radius: var(--radius-md);
+  padding: 0.7em 1em;
+  color: var(--foreground);
+}
+.nimbo-prose .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+  color: var(--callout);
+}
+.nimbo-prose .callout-content > :first-child {
+  margin-top: 0.4em;
+}
+.nimbo-prose .callout-content > :last-child {
+  margin-bottom: 0;
+}
+.nimbo-prose .callout[data-callout="tip"],
+.nimbo-prose .callout[data-callout="success"],
+.nimbo-prose .callout[data-callout="check"],
+.nimbo-prose .callout[data-callout="done"] {
+  --callout: var(--success);
+}
+.nimbo-prose .callout[data-callout="warning"],
+.nimbo-prose .callout[data-callout="caution"],
+.nimbo-prose .callout[data-callout="attention"],
+.nimbo-prose .callout[data-callout="question"],
+.nimbo-prose .callout[data-callout="help"],
+.nimbo-prose .callout[data-callout="faq"] {
+  --callout: var(--warning);
+}
+.nimbo-prose .callout[data-callout="danger"],
+.nimbo-prose .callout[data-callout="error"],
+.nimbo-prose .callout[data-callout="bug"],
+.nimbo-prose .callout[data-callout="failure"],
+.nimbo-prose .callout[data-callout="fail"] {
+  --callout: var(--danger);
+}
+.nimbo-prose .callout[data-callout="quote"],
+.nimbo-prose .callout[data-callout="cite"],
+.nimbo-prose .callout[data-callout="example"] {
+  --callout: var(--muted);
+}
+
+/* Highlight de código (classes hljs geradas pelo rehype-highlight) */
+.nimbo-prose .hljs-comment,
+.nimbo-prose .hljs-quote {
+  color: var(--subtle);
+  font-style: italic;
+}
+.nimbo-prose .hljs-keyword,
+.nimbo-prose .hljs-selector-tag,
+.nimbo-prose .hljs-built_in,
+.nimbo-prose .hljs-type {
+  color: var(--accent);
+}
+.nimbo-prose .hljs-string,
+.nimbo-prose .hljs-regexp,
+.nimbo-prose .hljs-addition {
+  color: var(--success);
+}
+.nimbo-prose .hljs-number,
+.nimbo-prose .hljs-literal,
+.nimbo-prose .hljs-symbol {
+  color: var(--warning);
+}
+.nimbo-prose .hljs-title,
+.nimbo-prose .hljs-section,
+.nimbo-prose .hljs-function {
+  color: var(--md-link);
+}
+.nimbo-prose .hljs-attr,
+.nimbo-prose .hljs-attribute,
+.nimbo-prose .hljs-variable,
+.nimbo-prose .hljs-property {
+  color: var(--md-code-fg);
+}
+.nimbo-prose .hljs-deletion {
+  color: var(--danger);
+}
+.nimbo-prose .hljs-meta {
+  color: var(--muted);
+}

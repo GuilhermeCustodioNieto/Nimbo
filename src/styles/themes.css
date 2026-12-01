@@ -1,0 +1,158 @@
+/*
+ * Temas do Nimbo. Cada tema redefine apenas tokens; nenhum componente conhece cores diretamente.
+ * O tema ativo é aplicado em <html data-theme="...">. Contraste de texto principal ≥ 12:1,
+ * texto secundário ≥ 4.5:1 (WCAG AA) em todos os temas.
+ */
+
+:root,
+[data-theme="nimbo-dark"] {
+  --color-scheme: dark;
+  --background: #131118;
+  --surface: #1a1722;
+  --surface-2: #211e2b;
+  --elevated: #272333;
+  --foreground: #f4f1fa;
+  --muted: #a7a1b5;
+  --subtle: #757085;
+  --border: #2c2837;
+  --border-strong: #3d3850;
+  --primary: #7c3aed;
+  --primary-hover: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --accent: #a78bfa;
+  --accent-soft: rgb(124 58 237 / 0.16);
+  --hover: rgb(244 241 250 / 0.05);
+  --active: rgb(167 139 250 / 0.14);
+  --danger: #f87171;
+  --danger-soft: rgb(248 113 113 / 0.14);
+  --warning: #fbbf24;
+  --success: #4ade80;
+  --ring: #a78bfa;
+  --selection: rgb(124 58 237 / 0.35);
+  --scrollbar: #3d3850;
+  --shadow-color: rgb(0 0 0 / 0.5);
+
+  --md-heading: #f4f1fa;
+  --md-link: #b9a3fb;
+  --md-code-bg: #221e2c;
+  --md-code-fg: #e9d5ff;
+  --md-quote-border: #7c3aed;
+  --md-mark-bg: rgb(250 204 21 / 0.25);
+  --md-tag-bg: rgb(124 58 237 / 0.18);
+  --md-tag-fg: #c4b5fd;
+  --md-syntax: #6d6680;
+}
+
+[data-theme="midnight"] {
+  --color-scheme: dark;
+  --background: #0b1120;
+  --surface: #0f172a;
+  --surface-2: #152036;
+  --elevated: #1b2842;
+  --foreground: #e8eef9;
+  --muted: #9aa8c2;
+  --subtle: #6b7a96;
+  --border: #1e2b45;
+  --border-strong: #2c3d5f;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-foreground: #ffffff;
+  --accent: #7dd3fc;
+  --accent-soft: rgb(59 130 246 / 0.16);
+  --hover: rgb(232 238 249 / 0.05);
+  --active: rgb(125 211 252 / 0.12);
+  --danger: #f87171;
+  --danger-soft: rgb(248 113 113 / 0.14);
+  --warning: #fbbf24;
+  --success: #34d399;
+  --ring: #7dd3fc;
+  --selection: rgb(59 130 246 / 0.35);
+  --scrollbar: #2c3d5f;
+  --shadow-color: rgb(0 0 0 / 0.55);
+
+  --md-heading: #f1f5fd;
+  --md-link: #7dd3fc;
+  --md-code-bg: #132038;
+  --md-code-fg: #bae6fd;
+  --md-quote-border: #3b82f6;
+  --md-mark-bg: rgb(250 204 21 / 0.22);
+  --md-tag-bg: rgb(59 130 246 / 0.18);
+  --md-tag-fg: #93c5fd;
+  --md-syntax: #5b6b88;
+}
+
+[data-theme="crimson"] {
+  --color-scheme: dark;
+  --background: #120d0e;
+  --surface: #191213;
+  --surface-2: #221819;
+  --elevated: #2a1e20;
+  --foreground: #f7eeee;
+  --muted: #b7a3a5;
+  --subtle: #846f72;
+  --border: #312224;
+  --border-strong: #4a3033;
+  --primary: #b91c1c;
+  --primary-hover: #dc2626;
+  --primary-foreground: #ffffff;
+  --accent: #f87171;
+  --accent-soft: rgb(185 28 28 / 0.18);
+  --hover: rgb(247 238 238 / 0.05);
+  --active: rgb(248 113 113 / 0.13);
+  --danger: #fb7185;
+  --danger-soft: rgb(251 113 133 / 0.14);
+  --warning: #fbbf24;
+  --success: #4ade80;
+  --ring: #f87171;
+  --selection: rgb(185 28 28 / 0.38);
+  --scrollbar: #4a3033;
+  --shadow-color: rgb(0 0 0 / 0.55);
+
+  --md-heading: #fbf3f3;
+  --md-link: #fca5a5;
+  --md-code-bg: #241819;
+  --md-code-fg: #fecaca;
+  --md-quote-border: #b91c1c;
+  --md-mark-bg: rgb(250 204 21 / 0.22);
+  --md-tag-bg: rgb(185 28 28 / 0.2);
+  --md-tag-fg: #fca5a5;
+  --md-syntax: #7d6366;
+}
+
+[data-theme="nimbo-light"] {
+  --color-scheme: light;
+  --background: #fbfafd;
+  --surface: #f4f2f8;
+  --surface-2: #ece9f3;
+  --elevated: #ffffff;
+  --foreground: #1c1826;
+  --muted: #5f5a6e;
+  --subtle: #8a8499;
+  --border: #e3dfeb;
+  --border-strong: #cfc9db;
+  --primary: #6d28d9;
+  --primary-hover: #7c3aed;
+  --primary-foreground: #ffffff;
+  --accent: #6d28d9;
+  --accent-soft: rgb(109 40 217 / 0.1);
+  --hover: rgb(28 24 38 / 0.045);
+  --active: rgb(109 40 217 / 0.1);
+  --danger: #dc2626;
+  --danger-soft: rgb(220 38 38 / 0.08);
+  --warning: #b45309;
+  --success: #15803d;
+  --ring: #7c3aed;
+  --selection: rgb(124 58 237 / 0.2);
+  --scrollbar: #cfc9db;
+  --shadow-color: rgb(28 24 38 / 0.14);
+
+  --md-heading: #14111c;
+  --md-link: #6d28d9;
+  --md-code-bg: #f1edf7;
+  --md-code-fg: #5b21b6;
+  --md-quote-border: #7c3aed;
+  --md-mark-bg: rgb(250 204 21 / 0.4);
+  --md-tag-bg: rgb(109 40 217 / 0.1);
+  --md-tag-fg: #6d28d9;
+  --md-syntax: #a49eb3;
+}

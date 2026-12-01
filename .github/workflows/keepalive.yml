@@ -1,0 +1,23 @@
+name: Supabase keep-alive
+
+# Evita a pausa por inatividade do plano Free. Só roda se os secrets existirem.
+on:
+  schedule:
+    - cron: "0 9 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "Secrets não configurados; nada a fazer."
+            exit 0
+          fi
+          curl -fsS "$SUPABASE_URL/auth/v1/health" -H "apikey: $SUPABASE_KEY" > /dev/null
+          curl -sS -o /dev/null -w "%{http_code}\n" "$SUPABASE_URL/rest/v1/notes?select=id&limit=1" -H "apikey: $SUPABASE_KEY"
