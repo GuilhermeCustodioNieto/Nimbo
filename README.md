@@ -58,4 +58,4 @@ Veja [docs/DEPLOY.md](docs/DEPLOY.md) (Vercel + Supabase, ambos no plano gratuit
 
 ## Licença
 
-Uso pessoal. Defina uma licença antes de publicar o código.
+[MIT](LICENSE) © 2026 Guilherme Custodio Nieto.
